@@ -4,50 +4,59 @@ import NavigationSection from '@/components/NavigationSection';
 import HeroSection from '@/components/HeroSection';
 import MarqueeSection from '@/components/MarqueeSection';
 import ValuePropositionSection from '@/components/ValuePropositionSection';
+import MarketVisionSection from '@/components/MarketVisionSection';
 import CorePhilosophySection from '@/components/CorePhilosophySection';
 import BentoGrid from '@/components/BentoGrid';
-import FlywheelModelSection from '@/components/FlywheelModelSection';
-import InteractiveDualModel from '@/components/InteractiveDualModel';
 import FundStructureSection from '@/components/FundStructureSection';
-import InvestmentProgramsSection from '@/components/InvestmentProgramsSection';
+import InteractiveDualModel from '@/components/InteractiveDualModel';
 import PipelineShowcaseSection from '@/components/PipelineShowcaseSection';
+import FlywheelModelSection from '@/components/FlywheelModelSection';
 import TeamExpertiseSection from '@/components/TeamExpertiseSection';
 import CallToActionSection from '@/components/CallToActionSection';
 import FooterSection from '@/components/FooterSection';
-import MarketVisionSection from '@/components/MarketVisionSection';
 
 export default function Home() {
   return (
     <main className="relative min-h-screen w-full overflow-x-hidden bg-snow selection:bg-brand selection:text-white">
       <NavigationSection />
       
-      {/* 1. The Hook */}
+      {/* 1. THE HOOK */}
       <HeroSection />
-      <MarqueeSection baseVelocity={-30} scrollSensitivity={0.5} />
+      <MarqueeSection baseVelocity={-90} scrollSensitivity={0.5} />
       
-      {/* 2. The Macro Market Context */}
+      {/* 2. THE CONTEXT (Breather) */}
       <ValuePropositionSection />
-      <MarketVisionSection/>
       
-      {/* 3. The Core Thesis & Philosophy */}
+      {/* 3. THE MINDSET */}
       <CorePhilosophySection />
       
-      {/* 4. Visual Executive Summary */}
+      {/* 4. EXECUTIVE SUMMARY (Heavy Visual) */}
       <BentoGrid />
       
-      {/* 5. The Methodology & Programs */}
-      <FlywheelModelSection />
+      {/* 5. ALIGNMENT & MATH (Breather) */}
+      {/* Putting this here breaks up the Bento & Dual Model perfectly */}
+      <FundStructureSection />
+      
+      {/* 6. CAPITAL DEPLOYMENT (Heavy Visual) */}
       <InteractiveDualModel />
       
-      {/* 6. Architecture & Network Value */}
-      <FundStructureSection />
-      {/* <InvestmentProgramsSection /> */}
       
-      {/* 7. Proof of Work & People */}
+      {/* 7. PROOF OF WORK (Breather) */}
+      {/* "Now that you know how we invest, here is who we invested in." */}
       <PipelineShowcaseSection />
-      <TeamExpertiseSection />
       
-      {/* 8. The Ask */}
+      {/* 8. POST-INVESTMENT VALUE (Heavy Visual) */}
+      {/* "Now that they are in the portfolio, here is how we accelerate them." */}
+      <FlywheelModelSection />
+      
+      
+      {/* 9. THE OPERATORS (Breather) */}
+      {/* "Here are the people spinning that flywheel." */}
+      <TeamExpertiseSection />
+
+      <MarketVisionSection />
+      
+      {/* 10. THE ASK */}
       <CallToActionSection />
       
       <FooterSection />

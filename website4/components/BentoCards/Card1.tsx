@@ -80,7 +80,7 @@ const Card1: React.FC = () => {
       <div className="mt-auto z-10 pt-6 border-t border-border/50 text-center">
         <h3 className="text-xl md:text-2xl font-medium text-text-primary mb-2 tracking-tight">The India Opportunity</h3>
         <p className="text-[15px] text-text-secondary leading-relaxed">
-          Highlighting India's explosive startup landscape and valuation growth.
+          Highlighting India&apos;s explosive startup landscape and valuation growth.
         </p>
       </div>
     </div>

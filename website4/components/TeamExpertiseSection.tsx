@@ -28,7 +28,7 @@ const OPERATORS = [
   }
 ];
 
-const cinematicEase = [0.19, 1, 0.22, 1];
+const cinematicEase = [0.19, 1, 0.22, 1] as const;
 
 export default function TeamExpertiseSection() {
   const containerRef = useRef<HTMLElement>(null);

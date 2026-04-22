@@ -1,6 +1,7 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 import { AreaChart, Area, ResponsiveContainer, XAxis, Tooltip } from 'recharts';
 
 const data = [
@@ -12,50 +13,57 @@ const data = [
 ];
 
 const MarketVisionSection = () => {
+  const [hasMounted, setHasMounted] = useState(false);
+
+  useEffect(() => {
+    setHasMounted(true);
+  }, []);
+
   return (
     <section className="w-full bg-snow pb-[8rem] px-6 lg:px-10 flex flex-col items-center">
       <div className="max-w-[100rem] w-full mx-auto flex flex-col items-center">
         
-        {/* Aesthetic Visual Break */}
         <div className="w-full relative h-[400px] md:h-[500px] rounded-card md:rounded-[2rem] overflow-hidden shadow-sm border border-border/50">
-            <img 
-              src="https://ankjdegrwwriciiuvhmz.supabase.co/storage/v1/object/public/image_assets/b4e02715-a598-4f51-ae0b-b173756f14a8.webp" 
-              alt="Modern structural architecture" 
-              className="absolute inset-0 w-full h-full object-cover object-center z-0"
+            <Image 
+              src="/vision-bg.png" 
+              alt="Architecture background" 
+              fill
+              className="object-cover object-center z-0"
+              sizes="(max-width: 768px) 100vw, 1200px"
             />
-            {/* Gradient Overlay for Text Readability */}
+            
             <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/70 to-transparent z-10"></div>
             
             <div className="relative z-20 flex flex-col justify-center h-full p-8 md:p-16 max-w-3xl">
-              <h3 className="font-geom font-medium text-3xl md:text-5xl tracking-[-0.03em] mb-6 text-text-primary leading-tight">
+              <h3 className="font-sans font-bold text-3xl md:text-5xl tracking-[-0.03em] mb-6 text-text-primary leading-tight text-balance">
                 Architecting the Future <br/> of Indian Capital.
               </h3>
-              <p className="font-geom text-lg md:text-xl text-text-secondary max-w-xl leading-relaxed mb-8">
+              <p className="font-sans text-lg md:text-xl text-text-secondary max-w-xl leading-relaxed mb-8">
                 We believe the next decade of structural wealth creation will be driven by Indian founders solving hard problems with global ambition.
               </p>
               
-              {/* Minimal Chart representation overlaid on image */}
               <div className="h-[100px] w-full max-w-[300px] mt-auto">
-                 <ResponsiveContainer width="100%" height="100%">
-                    <AreaChart data={data}>
-                      <defs>
-                        <linearGradient id="colorValue" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor="#4C6BE8" stopOpacity={0.8}/>
-                          <stop offset="95%" stopColor="#4C6BE8" stopOpacity={0}/>
-                        </linearGradient>
-                      </defs>
-                      <XAxis dataKey="year" hide />
-                      <Tooltip 
-                        contentStyle={{ borderRadius: '8px', border: '1px solid #f3f3f3', boxShadow: '0 4px 12px rgba(0,0,0,0.05)' }} 
-                        itemStyle={{ color: '#4C6BE8', fontWeight: 600, fontFamily: 'monospace' }}
-                      />
-                      <Area type="monotone" dataKey="value" stroke="#4C6BE8" strokeWidth={2} fillOpacity={1} fill="url(#colorValue)" />
-                    </AreaChart>
-                  </ResponsiveContainer>
+                 {hasMounted && (
+                   <ResponsiveContainer width="100%" height="100%" minWidth={0}>
+                      <AreaChart data={data}>
+                        <defs>
+                          <linearGradient id="colorValue" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="5%" stopColor="#4C6BE8" stopOpacity={0.8}/>
+                            <stop offset="95%" stopColor="#4C6BE8" stopOpacity={0}/>
+                          </linearGradient>
+                        </defs>
+                        <XAxis dataKey="year" hide />
+                        <Tooltip 
+                          contentStyle={{ borderRadius: '8px', border: '1px solid #f3f3f3', boxShadow: '0 4px 12px rgba(0,0,0,0.05)' }} 
+                          itemStyle={{ color: '#4C6BE8', fontWeight: 600, fontFamily: 'monospace' }}
+                        />
+                        <Area type="monotone" dataKey="value" stroke="#4C6BE8" strokeWidth={2} fillOpacity={1} fill="url(#colorValue)" />
+                      </AreaChart>
+                    </ResponsiveContainer>
+                 )}
               </div>
             </div>
         </div>
-
       </div>
     </section>
   );

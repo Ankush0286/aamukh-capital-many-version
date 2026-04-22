@@ -17,7 +17,7 @@ const config: Config = {
           300: '#EAE0E0',
         },
         brand: {
-          DEFAULT: '#4C6BE8', // Aamukh primary soft blue
+          DEFAULT: '#4C6BE8',
           50: '#E8ECFB',
           100: '#D5DCF8',
           200: '#AEBCF1',
@@ -43,9 +43,13 @@ const config: Config = {
         }
       },
       fontFamily: {
-        sans: ['Geom', 'sans-serif'],
-        geom: ['Geom', 'sans-serif'],
-        mono: ['PP Supply Mono Regular', 'monospace'],
+        // WEBSITE 2 FONTS
+        sans: ['"Inter Tight"', 'sans-serif'],
+        display: ['"Inter Tight"', 'sans-serif'],
+        editorial: ['"Instrument Serif"', 'serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
+        // Aliasing geom to sans so existing classes update automatically
+        geom: ['"Inter Tight"', 'sans-serif'],
       },
       borderRadius: {
         'card': '1rem',
